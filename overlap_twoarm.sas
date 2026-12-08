@@ -52,14 +52,14 @@ proc logistic data=model noprint;
 class sex race smoke   ;
 model group(event="BREAK")=
 &hdvs &pre;
-output out=ps (keep=id group ps_score endoffollow &outcome ) pred=ps_score ;
+output out=ps (keep=id group ps_score endoffollow t0 &outcome ) pred=ps_score ;
 run;
 
 data &psrez ;
 set ;
-if group="REF" then ps_&outcome=ps;
-if group="BREAK" then  ps_&outcome=(1-ps);
-drop ps;
+if group="REF" then ps_&outcome=ps_score;
+if group="BREAK" then  ps_&outcome=(1-ps_score);
+drop ps_score;
 run;
 
 data outcome;
